@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ExamSadhna — Government Exam Preparation</title>
+<meta name="description" content="Practice quizzes for SSC, Banking, RRB, ADRE, UPSC and more government exams.">
+<meta name="theme-color" content="#C9912C">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app">
+
+  <!-- ===== TOP NAV (shown when logged in) ===== -->
+  <header class="topnav hidden" id="topnav">
+    <div class="topnav-inner">
+      <button class="brand" id="brandHome" aria-label="Home">
+        <span class="brand-mark">EX</span>
+        <span class="brand-name">ExamSadhna</span>
+      </button>
+      <nav class="topnav-actions">
+        <button class="icon-btn" id="navMessages" title="Messages" aria-label="Messages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          <span class="badge-dot hidden" id="msgBadge"></span>
+        </button>
+        <button class="icon-btn" id="navTheme" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="avatar-btn" id="navProfile" aria-label="Profile">
+          <img id="navAvatarImg" class="hidden" alt="">
+          <span id="navAvatarInitial">U</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== SCREEN: AUTH (Login / Register) ===== -->
+  <section class="screen" id="screen-auth">
+    <div class="auth-wrap">
+      <div class="auth-side">
+        <div class="auth-side-inner">
+          <div class="brand-mark-lg">EX</div>
+          <h1 class="auth-headline">Your exam.<br>Your edge.</h1>
+          <p class="auth-sub">Reasoning, Maths, English and General Awareness — practice by subject or take a full mixed test, built for SSC, Banking, RRB, ADRE and more.</p>
+          <ul class="auth-points">
+            <li>Detailed solutions for every question you get wrong</li>
+            <li>Timed or untimed — your choice</li>
+            <li>Track your rank on the leaderboard</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-form-side">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Log in</button>
+            <button class="auth-tab" data-tab="register">Create account</button>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <label class="field">
+              <span class="field-label">Phone number</span>
+              <input type="tel" id="loginPhone" placeholder="98xxxxxxxx" required inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label">Password</span>
+              <input type="password" id="loginPassword" placeholder="Your password" required>
+            </label>
+            <p class="field-error hidden" id="loginError"></p>
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+          </form>
+
+          <form id="registerForm" class="auth-form hidden">
+            <label class="field">
+              <span class="field-label">Full name</span>
+              <input type="text" id="regName" placeholder="Your name" required>
+            </label>
+            <label class="field">
+              <span class="field-label">Phone number</span>
+              <input type="tel" id="regPhone" placeholder="98xxxxxxxx" required inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label">Set a password</span>
+              <input type="password" id="regPassword" placeholder="Choose a password" required minlength="4">
+            </label>
+            <label class="field">
+              <span class="field-label">Email <span class="optional-tag">optional</span></span>
+              <input type="email" id="regEmail" placeholder="you@example.com">
+            </label>
+            <p class="field-hint">No OTP needed — just remember your phone number and password to log back in anytime.</p>
+            <p class="field-error hidden" id="registerError"></p>
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+          </form>
+
+          <button class="text-link admin-link" id="showAdminLogin">Admin login</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: ADMIN LOGIN ===== -->
+  <section class="screen hidden" id="screen-admin-login">
+    <div class="centered-card-wrap">
+      <div class="auth-card">
+        <h2 class="card-title">Admin login</h2>
+        <form id="adminLoginForm" class="auth-form">
+          <label class="field">
+            <span class="field-label">Admin phone</span>
+            <input type="tel" id="adminPhone" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input type="password" id="adminPassword" required>
+          </label>
+          <p class="field-error hidden" id="adminLoginError"></p>
+          <button type="submit" class="btn btn-primary btn-block">Log in as admin</button>
+        </form>
+        <button class="text-link" id="backToUserLogin">Back to user login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: HOME / DASHBOARD ===== -->
+  <section class="screen hidden" id="screen-home">
+    <div class="container">
+      <div class="welcome-banner" id="welcomeBanner">
+        <p class="welcome-label">Today's note</p>
+        <p class="welcome-text" id="welcomeText">Welcome back! Keep practicing — consistency wins exams.</p>
+      </div>
+
+      <div id="resumeBanner" class="resume-banner hidden">
+        <div>
+          <p class="resume-title">You have an unfinished quiz</p>
+          <p class="resume-sub" id="resumeSub"></p>
+        </div>
+        <button class="btn btn-secondary" id="resumeBtn">Resume</button>
+      </div>
+
+      <h2 class="section-title">Choose your exam</h2>
+      <div class="exam-grid" id="examGrid"></div>
+
+      <h2 class="section-title">Practice by subject</h2>
+      <div class="subject-row" id="subjectRow"></div>
+
+      <div class="all-subjects-card" id="allSubjectsCard">
+        <div>
+          <p class="all-subjects-title">Full mixed test</p>
+          <p class="all-subjects-sub">Questions from every subject together — closest to the real exam experience.</p>
+        </div>
+        <button class="btn btn-primary">Start mixed test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: QUIZ SETUP ===== -->
+  <section class="screen hidden" id="screen-setup">
+    <div class="container narrow">
+      <button class="back-link" id="setupBack">&larr; Back</button>
+      <h2 class="setup-title" id="setupTitle">Set up your quiz</h2>
+
+      <div class="setup-block">
+        <p class="setup-label">Difficulty</p>
+        <div class="chip-row" id="difficultyChips">
+          <button class="chip active" data-diff="easy">Easy</button>
+          <button class="chip active" data-diff="medium">Medium</button>
+          <button class="chip active" data-diff="hard">Hard</button>
+        </div>
+      </div>
+
+      <div class="setup-block">
+        <p class="setup-label">Number of questions</p>
+        <div class="chip-row" id="countChips">
+          <button class="chip" data-count="10">10</button>
+          <button class="chip active" data-count="20">20</button>
+          <button class="chip" data-count="30">30</button>
+          <button class="chip" data-count="50">50</button>
+        </div>
+      </div>
+
+      <div class="setup-block">
+        <p class="setup-label">Timer</p>
+        <div class="chip-row" id="timerChips">
+          <button class="chip active" data-timer="0">No timer</button>
+          <button class="chip" data-timer="10">10 min</button>
+          <button class="chip" data-timer="20">20 min</button>
+          <button class="chip" data-timer="30">30 min</button>
+        </div>
+      </div>
+
+      <p class="setup-note" id="setupNote"></p>
+      <button class="btn btn-primary btn-block btn-lg" id="startQuizBtn">Start quiz</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: QUIZ (taking test) ===== -->
+  <section class="screen hidden" id="screen-quiz">
+    <div class="quiz-header">
+      <button class="icon-btn" id="quizCloseBtn" aria-label="Close quiz">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <p class="quiz-progress-text" id="quizProgressText">Question 1 of 20</p>
+      </div>
+      <div class="quiz-timer hidden" id="quizTimer">25:00</div>
+    </div>
+
+    <div class="container narrow quiz-body">
+      <p class="quiz-tag" id="quizTag">Reasoning</p>
+      <h2 class="quiz-question" id="quizQuestionText"></h2>
+      <div class="quiz-options" id="quizOptions"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn btn-ghost" id="quizPrevBtn">Previous</button>
+      <button class="btn btn-primary" id="quizNextBtn">Next</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: RESULTS ===== -->
+  <section class="screen hidden" id="screen-results">
+    <div class="container narrow">
+      <div class="results-summary">
+        <p class="results-label">Your score</p>
+        <p class="results-score" id="resultsScore">0 / 0</p>
+        <p class="results-sub" id="resultsSub"></p>
+      </div>
+      <div class="results-actions">
+        <button class="btn btn-secondary" id="reviewBtn">Review answers</button>
+        <button class="btn btn-primary" id="backHomeBtn">Back to home</button>
+      </div>
+      <div id="reviewList" class="review-list hidden"></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: LEADERBOARD ===== -->
+  <section class="screen hidden" id="screen-leaderboard">
+    <div class="container narrow">
+      <h2 class="section-title">Leaderboard</h2>
+      <div class="leaderboard-list" id="leaderboardList"></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: PROFILE ===== -->
+  <section class="screen hidden" id="screen-profile">
+    <div class="container narrow">
+      <div class="profile-header">
+        <div class="profile-photo-wrap">
+          <img id="profilePhotoImg" class="hidden" alt="">
+          <span id="profilePhotoInitial">U</span>
+          <label class="photo-edit-btn" for="profilePhotoInput">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 113 3L7 19l-4 1 1-4z"/></svg>
+          </label>
+          <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+        </div>
+        <div>
+          <p class="profile-name" id="profileName">—</p>
+          <p class="profile-phone" id="profilePhone">—</p>
+        </div>
+      </div>
+
+      <form class="settings-form" id="profileForm">
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input type="text" id="profileNameInput">
+        </label>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" id="profileEmailInput" placeholder="Add an email">
+        </label>
+        <button type="submit" class="btn btn-secondary">Save changes</button>
+      </form>
+
+      <div class="settings-section">
+        <p class="settings-section-title">Preferences</p>
+        <div class="settings-row">
+          <span>Dark mode</span>
+          <button class="toggle" id="darkModeToggle" role="switch" aria-checked="false"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="settings-row">
+          <span>Language</span>
+          <select id="languageSelect" class="select-input">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <span>Add to home screen</span>
+          <button class="btn btn-tiny" id="installBtn">Install</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <p class="settings-section-title">Support</p>
+        <button class="settings-link" id="openFeedback">Send feedback or report a bug</button>
+      </div>
+
+      <button class="btn btn-ghost btn-block" id="logoutBtn">Log out</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: MESSAGES (inbox) ===== -->
+  <section class="screen hidden" id="screen-messages">
+    <div class="container narrow">
+      <div class="msg-tabs">
+        <button class="msg-tab active" data-tab="chats">Chats</button>
+        <button class="msg-tab" data-tab="requests">Requests <span id="reqCount" class="tab-count hidden">0</span></button>
+      </div>
+      <div id="chatsList" class="chats-list"></div>
+      <div id="requestsList" class="chats-list hidden"></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN: CHAT THREAD ===== -->
+  <section class="screen hidden" id="screen-chat">
+    <div class="chat-header">
+      <button class="icon-btn" id="chatBackBtn" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <p class="chat-header-name" id="chatHeaderName">—</p>
+      <button class="icon-btn" id="chatMenuBtn" aria-label="More options">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
+      </button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <form class="chat-input-row" id="chatInputForm">
+      <input type="text" id="chatInput" placeholder="Type a message" autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-tiny">Send</button>
+    </form>
+  </section>
+
+  <!-- ===== SCREEN: ADMIN DASHBOARD ===== -->
+  <section class="screen hidden" id="screen-admin">
+    <div class="container">
+      <div class="admin-topbar">
+        <h2 class="section-title">Admin dashboard</h2>
+        <span class="admin-pill">Admin mode</span>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="add-question">Add question</button>
+        <button class="admin-tab" data-tab="manage-questions">Manage questions</button>
+        <button class="admin-tab" data-tab="users">All users</button>
+        <button class="admin-tab" data-tab="announcement">Welcome note</button>
+        <button class="admin-tab" data-tab="feedback">Feedback inbox</button>
+        <button class="admin-tab" data-tab="reports">Reports</button>
+        <button class="admin-tab" data-tab="message-user">Message a user</button>
+      </div>
+
+      <!-- Add question panel -->
+      <div class="admin-panel" id="panel-add-question">
+        <form id="addQuestionForm" class="admin-form">
+          <div class="form-row-2">
+            <label class="field">
+              <span class="field-label">Exam category</span>
+              <select id="qExamCategory" required></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Subject</span>
+              <select id="qSubject" required></select>
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
+              <span class="field-label">Difficulty</span>
+              <select id="qDifficulty" required>
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Correct option</span>
+              <select id="qCorrect" required>
+                <option value="a">Option A</option>
+                <option value="b">Option B</option>
+                <option value="c">Option C</option>
+                <option value="d">Option D</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">Question</span>
+            <textarea id="qText" rows="2" required></textarea>
+          </label>
+          <div class="form-row-2">
+            <label class="field"><span class="field-label">Option A</span><input type="text" id="qOptA" required></label>
+            <label class="field"><span class="field-label">Option B</span><input type="text" id="qOptB" required></label>
+          </div>
+          <div class="form-row-2">
+            <label class="field"><span class="field-label">Option C</span><input type="text" id="qOptC" required></label>
+            <label class="field"><span class="field-label">Option D</span><input type="text" id="qOptD" required></label>
+          </div>
+          <label class="field">
+            <span class="field-label">Explanation / solution <span class="optional-tag">shown to users who get it wrong (or review it)</span></span>
+            <textarea id="qExplanation" rows="3" required placeholder="Explain step by step how to reach the correct answer..."></textarea>
+          </label>
+          <p class="field-success hidden" id="addQuestionSuccess">Question added.</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save question</button>
+            <button type="button" class="btn btn-ghost" id="clearFormBtn">Clear form</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Manage questions panel -->
+      <div class="admin-panel hidden" id="panel-manage-questions">
+        <div class="manage-filters">
+          <select id="manageSubjectFilter"><option value="">All subjects</option></select>
+          <select id="manageExamFilter"><option value="">All exams</option></select>
+          <input type="text" id="manageSearch" placeholder="Search question text...">
+        </div>
+        <div id="manageQuestionsList" class="manage-list"></div>
+      </div>
+
+      <!-- Users panel -->
+      <div class="admin-panel hidden" id="panel-users">
+        <label class="field">
+          <span class="field-label">Search by name or phone</span>
+          <input type="text" id="allUsersSearch" placeholder="Type to filter...">
+        </label>
+        <p class="field-hint" id="usersCountHint"></p>
+        <div id="allUsersList" class="manage-list"></div>
+      </div>
+
+      <!-- Announcement panel -->
+      <div class="admin-panel hidden" id="panel-announcement">
+        <p class="settings-section-title">Send a welcome note</p>
+        <p class="field-hint">Choose who should see this message on their home screen.</p>
+        <div class="chip-row" id="announceTargetChips">
+          <button class="chip active" data-target="all">Everyone</button>
+          <button class="chip" data-target="selected">Selected users only</button>
+        </div>
+        <div id="announceUserPicker" class="hidden">
+          <label class="field">
+            <span class="field-label">Search users to add</span>
+            <input type="text" id="announceUserSearch" placeholder="Type a name or phone...">
+          </label>
+          <div id="announceUserResults" class="manage-list"></div>
+          <p class="field-label" style="margin-top:14px;">Selected (<span id="announceSelectedCount">0</span>)</p>
+          <div id="announceSelectedList" class="chip-row"></div>
+        </div>
+        <textarea id="announcementText" rows="3" placeholder="Write your note here..." style="margin-top:14px;"></textarea>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveAnnouncementBtn">Publish note</button>
+        </div>
+        <p class="settings-section-title" style="margin-top:28px;">Active notes</p>
+        <div id="activeAnnouncementsList" class="manage-list"></div>
+      </div>
+
+      <!-- Feedback panel -->
+      <div class="admin-panel hidden" id="panel-feedback">
+        <div id="feedbackList" class="manage-list"></div>
+      </div>
+
+      <!-- Reports panel -->
+      <div class="admin-panel hidden" id="panel-reports">
+        <div id="reportsList" class="manage-list"></div>
+      </div>
+
+      <!-- Message a user panel -->
+      <div class="admin-panel hidden" id="panel-message-user">
+        <label class="field">
+          <span class="field-label">Search user by name or phone</span>
+          <input type="text" id="adminUserSearch" placeholder="Type to search...">
+        </label>
+        <div id="adminUserResults" class="manage-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODAL: FEEDBACK ===== -->
+  <div class="modal-overlay hidden" id="feedbackModal">
+    <div class="modal-card">
+      <h3 class="card-title">Send feedback</h3>
+      <div class="chip-row">
+        <button class="chip active" data-ftype="suggestion">Suggestion</button>
+        <button class="chip" data-ftype="bug">Bug report</button>
+      </div>
+      <textarea id="feedbackText" rows="4" placeholder="Tell us what's on your mind..."></textarea>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="submitFeedbackBtn">Send</button>
+        <button class="btn btn-ghost" id="closeFeedbackModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: REPORT USER ===== -->
+  <div class="modal-overlay hidden" id="reportModal">
+    <div class="modal-card">
+      <h3 class="card-title">Report this user</h3>
+      <label class="field">
+        <span class="field-label">What happened?</span>
+        <textarea id="reportReason" rows="3" placeholder="Describe the issue..."></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">Screenshot <span class="optional-tag">optional</span></span>
+        <input type="file" id="reportScreenshot" accept="image/*">
+      </label>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="submitReportBtn">Submit report</button>
+        <button class="btn btn-ghost" id="closeReportModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: INSTALL PROMPT ===== -->
+  <div class="modal-overlay hidden" id="installModal">
+    <div class="modal-card">
+      <h3 class="card-title">Add ExamSadhna to your home screen</h3>
+      <p class="field-hint" id="installInstructions">Open your browser menu and tap "Add to Home Screen" for quick access anytime.</p>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="installNowBtn">Add now</button>
+        <button class="btn btn-ghost" id="dismissInstallModal">Maybe later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom tab bar (mobile) -->
+  <nav class="bottom-tabs hidden" id="bottomTabs">
+    <button class="bottom-tab active" data-screen="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bottom-tab" data-screen="leaderboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"/></svg>
+      <span>Ranks</span>
+    </button>
+    <button class="bottom-tab" data-screen="messages">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      <span>Messages</span>
+    </button>
+    <button class="bottom-tab" data-screen="profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
