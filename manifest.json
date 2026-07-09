@@ -1,0 +1,14 @@
+{
+  "name": "ExamSadhna — Government Exam Preparation",
+  "short_name": "ExamSadhna",
+  "description": "Practice quizzes for SSC, Banking, RRB, ADRE, UPSC and more.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#C9912C",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
